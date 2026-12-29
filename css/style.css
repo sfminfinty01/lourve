@@ -1,0 +1,193 @@
+/* ============================================================
+   LOURVE — style.css
+   Identité : ultra sombre, luxueux, cinématographique.
+   Seulement transform + opacity animés (will-change).
+   ============================================================ */
+:root{
+  --bg:#050508;
+  --ink:#f2efe8;            /* blanc cassé */
+  --muted:#9a97a3;          /* gris paragraphes */
+  --blue:#1b4dff;
+  --blue-deep:#0a2cff;
+  --line:rgba(255,255,255,.08);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --pad:clamp(20px,4vw,64px);
+  --nav-h:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#02020a;scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* Lueur bleu électrique autour du cadre de page */
+.page-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 50% 0%,rgba(27,77,255,.28),transparent 70%),
+    radial-gradient(45% 60% at 0% 50%,rgba(10,44,255,.32),transparent 70%),
+    radial-gradient(45% 60% at 100% 50%,rgba(10,44,255,.32),transparent 70%),
+    radial-gradient(70% 40% at 50% 100%,rgba(27,77,255,.30),transparent 70%);
+  filter:blur(40px);
+}
+/* Grille éditoriale : 5 lignes verticales */
+.grid-lines{position:fixed;inset:0;z-index:1;pointer-events:none;display:flex;justify-content:space-evenly}
+.grid-lines span{width:1px;background:rgba(255,255,255,.08);height:100%;will-change:transform}
+main,header,aside{position:relative;z-index:2}
+
+/* ---------- Barre de progression ---------- */
+.progress-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:rgba(255,255,255,.06)}
+.progress-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue-deep),var(--blue));transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+/* ---------- Curseur ---------- */
+.cursor{
+  position:fixed;top:0;left:0;width:28px;height:28px;border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;pointer-events:none;z-index:100;opacity:0;
+  will-change:transform;transition:opacity .3s,width .3s,height .3s;
+}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--pad);background:transparent;
+}
+.logo{font-family:var(--serif);letter-spacing:.14em;font-size:15px;color:var(--ink);text-decoration:none}
+.nav-links{position:relative;display:flex;gap:clamp(14px,2.5vw,34px)}
+.nav-links a{
+  color:var(--ink);text-decoration:none;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;opacity:.65;padding:8px 2px;will-change:transform;
+}
+.nav-links a.active{opacity:1}
+.nav-underline{
+  position:absolute;bottom:2px;left:0;height:2px;width:40px;
+  background:var(--blue);will-change:transform;transition:transform .45s cubic-bezier(.6,0,.2,1),width .45s;
+}
+/* Icône grille 9 points */
+.grid-icon{display:grid;grid-template-columns:repeat(3,4px);gap:3px;background:none;border:0;cursor:pointer;padding:8px}
+.grid-icon span{width:4px;height:4px;background:var(--ink);border-radius:1px;opacity:.85}
+
+/* ---------- Indicateurs latéraux ---------- */
+.side-dots{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:18px}
+.side-dots a{display:flex;align-items:center;gap:10px;text-decoration:none}
+.side-dots i{display:block;width:14px;height:2px;background:rgba(255,255,255,.25);will-change:transform}
+.side-dots a.active i{background:var(--blue);transform:scaleX(1.6);transform-origin:0 50%}
+.side-dots em{font-style:normal;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .3s}
+.side-dots a.active em{opacity:1;color:var(--ink)}
+
+/* ---------- Sections génériques ---------- */
+section{padding:0 var(--pad)}
+.kicker{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.section-title{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6vw,84px);line-height:1.02;margin-bottom:40px}
+
+/* ---------- HERO ---------- */
+.hero{height:100vh;min-height:640px;display:flex;align-items:stretch;padding:0;overflow:hidden}
+.hero-inner{position:relative;width:100%;height:100%;max-width:1500px;margin:0 auto}
+.hero-statue-wrap{
+  position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+  width:min(52vh,78vw);aspect-ratio:3/4;will-change:transform;
+}
+.hero-statue-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:top;
+  filter:grayscale(.15) contrast(1.08);display:block;will-change:transform,opacity;
+  /* Placeholder si image manquante : dégradé */
+  background:linear-gradient(160deg,#1a1a24,#0a0a12);
+}
+/* Anneau lumineux derrière la tête */
+.hero-ring{
+  position:absolute;left:50%;top:26%;width:52%;aspect-ratio:1/1;
+  transform:translate(-50%,-50%);border-radius:50%;
+  border:10px solid #fff;
+  box-shadow:0 0 40px 8px rgba(255,255,255,.9),0 0 120px 30px rgba(255,255,255,.35),inset 0 0 30px rgba(255,255,255,.5);
+  will-change:transform,opacity;
+}
+/* Voile d'assombrissement scrubbée au scroll */
+.hero-shade{position:absolute;inset:0;background:#050508;opacity:0;will-change:opacity;pointer-events:none}
+.hero-title{
+  position:absolute;left:var(--pad);bottom:9vh;z-index:5;
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(48px,8.5vw,132px);line-height:.98;letter-spacing:-.01em;
+}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .line-inner{display:block;will-change:transform}
+.hero-title .ch{display:inline-block;will-change:transform}
+.hero-side{position:absolute;right:var(--pad);bottom:10vh;width:210px;z-index:5}
+.hero-side p{font-size:12px;line-height:1.7;color:var(--muted);margin-bottom:18px}
+.btn{
+  display:inline-block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;border:1px solid rgba(255,255,255,.35);
+  padding:13px 26px;border-radius:999px;will-change:transform;transition:border-color .3s;
+}
+.btn:hover{border-color:var(--blue)}
+.btn.big{font-size:12px;padding:18px 40px;background:var(--blue);border-color:var(--blue)}
+.hero-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);opacity:.7}
+
+/* ---------- COLLECTION (horizontal desktop) ---------- */
+.collection{min-height:100vh;padding-top:14vh;padding-bottom:10vh}
+.h-track{overflow:hidden}
+.h-inner{display:flex;gap:3vw;width:max-content;will-change:transform;padding-right:10vw}
+.card{width:min(420px,72vw);flex-shrink:0}
+.card-media{
+  width:100%;aspect-ratio:3/4;overflow:hidden;background:linear-gradient(160deg,#23232f,#0b0b13);
+  margin-bottom:16px;
+}
+.card-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3);will-change:transform;display:block}
+.card h3{font-family:var(--serif);font-size:28px;font-weight:500}
+.card p{color:var(--muted);font-size:12px;letter-spacing:.2em;margin-top:6px}
+
+/* ---------- ARTISTS ---------- */
+.artists{min-height:100vh;padding-top:14vh;padding-bottom:12vh}
+.artists-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:5vw;align-items:start}
+.artist-names{list-style:none}
+.artist-names li{
+  font-family:var(--serif);font-size:clamp(44px,7vw,110px);line-height:1.05;
+  opacity:.15;cursor:default;will-change:opacity,transform;
+}
+.artist-preview{position:sticky;top:18vh;width:100%;aspect-ratio:3/4;overflow:hidden;background:linear-gradient(160deg,#20202c,#0a0a12)}
+.artist-preview img{width:100%;height:100%;object-fit:cover;will-change:transform;clip-path:inset(8% 8% 8% 8%);display:block}
+
+/* ---------- EVENTS ---------- */
+.events{padding-top:14vh;padding-bottom:14vh;max-width:900px}
+.timeline{position:relative;padding-left:56px}
+.timeline-line{
+  position:absolute;left:16px;top:0;bottom:0;width:2px;background:linear-gradient(var(--blue),rgba(27,77,255,.1));
+  transform:scaleY(0);transform-origin:0 0;will-change:transform;
+}
+.event{margin-bottom:56px;will-change:transform,opacity}
+.event .date{font-size:10px;letter-spacing:.3em;color:var(--blue);margin-bottom:10px}
+.event h3{font-family:var(--serif);font-size:clamp(26px,3.5vw,44px);font-weight:500;margin-bottom:8px}
+.event .desc{color:var(--muted);font-size:14px;max-width:46ch}
+
+/* ---------- VISIT ---------- */
+.visit{padding-top:16vh;min-height:100vh}
+.visit-title{font-family:var(--serif);font-size:clamp(52px,10vw,150px);line-height:1;margin-bottom:8vh}
+.visit-title .mask{display:block;overflow:hidden}
+.mask-inner{display:block;will-change:transform}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;align-items:start;margin-bottom:12vh}
+.visit-grid h4{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.visit-grid p{line-height:1.8;color:var(--ink)}
+.footer{border-top:1px solid var(--line);padding:26px 0 40px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+
+/* ---------- Responsive : allège + empile ---------- */
+@media (max-width:860px){
+  .nav-links a:not(.active){display:none}
+  .side-dots{display:none}
+  .hero-statue-wrap{width:82vw;top:42%}
+  .hero-title{bottom:22vh;font-size:15vw}
+  .hero-side{left:var(--pad);right:auto;bottom:6vh;width:auto}
+  .hero-side p{display:none}
+  .h-inner{width:auto;flex-direction:column}
+  .card{width:100%}
+  .artists-layout{grid-template-columns:1fr}
+  .artist-preview{position:static;order:-1;aspect-ratio:16/10}
+  .visit-grid{grid-template-columns:1fr}
+}
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

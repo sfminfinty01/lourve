@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOURVE — Museum of Ancient Art</title>
+  <meta name="description" content="LOURVE, musée d'art antique fictif. Expérience scrollytelling immersive." />
+  <!-- Typographies : serif luxueux + sans espacé pour la navigation -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Lueur bleue d'arrière-plan (cadre de page) -->
+  <div class="page-glow" aria-hidden="true"></div>
+  <!-- Grille éditoriale : fines lignes verticales -->
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Barre de progression fine en haut -->
+  <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+
+  <!-- Curseur personnalisé (desktop uniquement) -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- Navbar fixe transparente -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo" data-link="home">LOURVE</a>
+    <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+      <a href="#home" data-link="home" class="active">Home</a>
+      <a href="#collection" data-link="collection">Collection</a>
+      <a href="#artists" data-link="artists">Artists</a>
+      <a href="#events" data-link="events">Events</a>
+      <a href="#visit" data-link="visit">Visit</a>
+      <!-- Soulignement bleu qui glisse -->
+      <span class="nav-underline" id="navUnderline"></span>
+    </nav>
+    <!-- Icône grille 9 points -->
+    <button class="grid-icon" aria-label="Menu grille">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Indicateurs latéraux de progression -->
+  <aside class="side-dots" id="sideDots" aria-label="Progression des sections">
+    <a href="#home" data-link="home" class="active"><i></i><em>Home</em></a>
+    <a href="#collection" data-link="collection"><i></i><em>Collection</em></a>
+    <a href="#artists" data-link="artists"><i></i><em>Artists</em></a>
+    <a href="#events" data-link="events"><i></i><em>Events</em></a>
+    <a href="#visit" data-link="visit"><i></i><em>Visit</em></a>
+  </aside>
+
+  <main>
+    <!-- ============ HERO (pinned 100vh) ============ -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <!-- Statue + anneau lumineux derrière la tête -->
+        <div class="hero-statue-wrap">
+          <div class="hero-ring" id="heroRing" aria-hidden="true"></div>
+          <img id="heroStatue" src="assets/statue.png" alt="Statue antique bustesque generee localement"
+               onerror="this.style.display='none'" />
+          <div class="hero-shade" id="heroShade" aria-hidden="true"></div>
+        </div>
+        <!-- Titre 3 lignes, chevauche la statue -->
+        <h1 class="hero-title" id="heroTitle">
+          <span class="line"><span class="line-inner">Museum</span></span>
+          <span class="line"><span class="line-inner">of Ancient</span></span>
+          <span class="line"><span class="line-inner">Art</span></span>
+        </h1>
+        <!-- Paragraphe + bouton à droite -->
+        <div class="hero-side">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <a href="#collection" class="btn" data-link="collection">Explore</a>
+        </div>
+        <p class="hero-hint">Scroll to enter</p>
+      </div>
+    </section>
+
+    <!-- ============ COLLECTION (scroll horizontal scrubbée) ============ -->
+    <section class="collection" id="collection">
+      <div class="section-head">
+        <p class="kicker">01 — Collection</p>
+        <h2 class="section-title">Chefs-d'œuvre<br />éternels</h2>
+      </div>
+      <div class="h-track" id="hTrack">
+        <div class="h-inner" id="hInner">
+          <!-- Cartes : images generees localement dans assets/ -->
+          <article class="card">
+            <div class="card-media"><img src="assets/venus.png" alt="Vénus de marbre" loading="lazy" onerror="this.style.display='none'" /></div>
+            <h3>Vénus de Marbre</h3><p>— 130 av. J.-C.</p>
+          </article>
+          <article class="card">
+            <div class="card-media"><img src="assets/colosse.png" alt="Salle des colosses" loading="lazy" onerror="this.style.display='none'" /></div>
+            <h3>Colosse d'Airain</h3><p>— 220 av. J.-C.</p>
+          </article>
+          <article class="card">
+            <div class="card-media"><img src="assets/hadrien.png" alt="Buste antique" loading="lazy" onerror="this.style.display='none'" /></div>
+            <h3>Buste d'Hadrien</h3><p>— 117 ap. J.-C.</p>
+          </article>
+          <article class="card">
+            <div class="card-media"><img src="assets/athena.png" alt="Athéna" loading="lazy" onerror="this.style.display='none'" /></div>
+            <h3>Athéna Parthénos</h3><p>— 438 av. J.-C.</p>
+          </article>
+          <article class="card">
+            <div class="card-media"><img src="assets/discobole.png" alt="Discobole" loading="lazy" onerror="this.style.display='none'" /></div>
+            <h3>Discobole</h3><p>— 450 av. J.-C.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARTISTS ============ -->
+    <section class="artists" id="artists">
+      <div class="section-head">
+        <p class="kicker">02 — Artists</p>
+        <h2 class="section-title">Les maîtres</h2>
+      </div>
+      <div class="artists-layout">
+        <ul class="artist-names" id="artistNames">
+          <li data-img="assets/venus.png">Phidias</li>
+          <li data-img="assets/colosse.png">Praxitele</li>
+          <li data-img="assets/hadrien.png">Myron</li>
+          <li data-img="assets/athena.png">Artémisia</li>
+        </ul>
+        <div class="artist-preview">
+          <img id="artistImg" src="assets/venus.png" alt="Œuvre de l'artiste" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section class="events" id="events">
+      <div class="section-head">
+        <p class="kicker">03 — Events</p>
+        <h2 class="section-title">Expositions</h2>
+      </div>
+      <div class="timeline" id="timeline">
+        <span class="timeline-line" id="timelineLine" aria-hidden="true"></span>
+        <div class="event"><p class="date">12 OCT — 20 DÉC 2026</p><h3>Marbres retrouvés</h3><p class="desc">Fragments inédits du Parthénon, restaurés à Rome.</p></div>
+        <div class="event"><p class="date">08 NOV 2026</p><h3>Nuit au musée</h3><p class="desc">Visite nocturne aux flambeaux, concert de lyre.</p></div>
+        <div class="event"><p class="date">15 JAN — 30 MAR 2027</p><h3>Or des Pharaons</h3><p class="desc">Masques funéraires et bijoux de la XVIIIᵉ dynastie.</p></div>
+        <div class="event"><p class="date">02 FÉV 2027</p><h3>Atelier sculpture</h3><p class="desc">Taille du marbre avec les artisans de Carrare.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT + FOOTER ============ -->
+    <section class="visit" id="visit">
+      <p class="kicker">04 — Visit</p>
+      <h2 class="visit-title"><span class="mask"><span class="mask-inner" id="visitTitleInner">Enter the Temple</span></span></h2>
+      <div class="visit-grid">
+        <div><h4>Horaires</h4><p>Mar — Dim · 10h → 19h<br />Nocturne ven · jusqu'à 22h</p></div>
+        <div><h4>Adresse</h4><p>1 Rue des Antiques<br />75001 Paris</p></div>
+        <div><a href="#visit" class="btn big">Book a ticket</a></div>
+      </div>
+      <footer class="footer"><p>© 2026 LOURVE — Musée fictif</p><p>Photos CC : Flickr / Wikimedia Commons — voir CREDITS.md</p></footer>
+    </section>
+  </main>
+
+  <!-- Librairies CDN : GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <!-- Scripts du site (ordre : base → hero → sections) -->
+  <script src="js/main.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/sections.js"></script>
+</body>
+</html>
